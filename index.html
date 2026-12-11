@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDICARE — Premium Healthcare & Clinical Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Demo Environment Notice Banner -->
+  <div class="demo-banner" role="region" aria-label="Demo Environment Notice">
+    <div class="container demo-banner-inner">
+      <span class="demo-badge">INTERACTIVE DEMO</span>
+      <p>Sample medical portal with fictional patient records (<strong>Alex Morgan</strong>) and simulated booking workflows.</p>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="MEDICARE Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M2 12h20" />
+          </svg>
+        </span>
+        <span class="brand-text">MEDI<span>CARE</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#departments" class="nav-link">Departments</a>
+        <a href="#doctors" class="nav-link">Doctors Directory</a>
+        <a href="#locations" class="nav-link">Clinics</a>
+        <a href="#dashboard" class="nav-link">Patient Portal <span class="nav-pill">Demo</span></a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark or light mode" title="Toggle Theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="headerBookBtn">Book Appointment</button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            24/7 Multispecialty Clinical Excellence
+          </div>
+          <h1>Precision Medicine, Designed Around <span>You.</span></h1>
+          <p class="hero-subtitle">
+            Connect instantly with 32+ board-certified specialists across 8 centers of excellence. Book in-person or telehealth consultations with zero waiting room delays.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#doctors" class="btn btn-primary btn-lg">Find a Specialist</a>
+            <a href="#dashboard" class="btn btn-outline btn-lg">Explore Patient Demo</a>
+          </div>
+
+          <!-- Quick Search Bar -->
+          <form class="hero-search-bar" id="heroSearchForm">
+            <div class="search-field">
+              <label for="heroQuery" class="sr-only">Doctor or Specialty</label>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="heroQuery" placeholder="Search doctor, condition, or specialty..." />
+            </div>
+            <div class="search-divider"></div>
+            <div class="search-field">
+              <label for="heroLocation" class="sr-only">Clinic Location</label>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <select id="heroLocation">
+                <option value="all">All Clinic Locations</option>
+                <option value="Downtown Medical Tower">Downtown Medical Tower</option>
+                <option value="Westside Heart & Vascular">Westside Heart & Vascular</option>
+                <option value="Northgate Women & Children">Northgate Women & Children</option>
+                <option value="Harborview Diagnostics">Harborview Diagnostics</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>32+</strong>
+              <span>Board-Certified Doctors</span>
+            </div>
+            <div class="metric-item">
+              <strong>99.4%</strong>
+              <span>Patient Satisfaction</span>
+            </div>
+            <div class="metric-item">
+              <strong>4</strong>
+              <span>Metro Medical Centers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card-stack">
+            <img
+              src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=80"
+              alt="MEDICARE Specialist consulting with a patient in a modern clinic"
+              class="hero-main-img"
+            />
+            <div class="floating-card card-top">
+              <div class="fc-icon fc-teal">✓</div>
+              <div>
+                <strong>Same-Day Slots</strong>
+                <span>In-Clinic & Telehealth</span>
+              </div>
+            </div>
+            <div class="floating-card card-bottom">
+              <div class="fc-avatars">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Doctor avatar" />
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Doctor avatar" />
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Doctor avatar" />
+              </div>
+              <div>
+                <strong>4.95 ★ Average Rating</strong>
+                <span>Verified patient reviews</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Departments Section -->
+    <section class="section" id="departments">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Centers of Excellence</span>
+            <h2>Specialized Medical Departments</h2>
+          </div>
+          <p>Click any department to filter our specialist directory immediately.</p>
+        </div>
+
+        <div class="departments-grid" id="departmentsGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctors Directory Section -->
+    <section class="section section-alt" id="doctors">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">32 Verified Specialists</span>
+            <h2>Doctors Directory</h2>
+          </div>
+          <p>Browse profiles, check live consultation availability, and schedule your visit.</p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="filter-bar reveal">
+          <div class="filter-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="doctorSearchInput" placeholder="Filter by doctor name, sub-specialty, or language..." />
+          </div>
+
+          <div class="filter-controls">
+            <select id="specialtyFilter" aria-label="Filter by Specialty">
+              <option value="all">All Specialties</option>
+            </select>
+
+            <select id="locationFilter" aria-label="Filter by Location">
+              <option value="all">All Locations</option>
+              <option value="Downtown Medical Tower">Downtown Medical Tower</option>
+              <option value="Westside Heart & Vascular">Westside Heart & Vascular</option>
+              <option value="Northgate Women & Children">Northgate Women & Children</option>
+              <option value="Harborview Diagnostics">Harborview Diagnostics</option>
+            </select>
+
+            <select id="availabilityFilter" aria-label="Filter by Availability">
+              <option value="all">Any Availability</option>
+              <option value="Today">Available Today</option>
+              <option value="Tomorrow">Available Tomorrow</option>
+              <option value="Telehealth">Telehealth Ready</option>
+            </select>
+
+            <select id="sortFilter" aria-label="Sort Doctors">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="rating">Highest Rated</option>
+              <option value="experience">Most Experienced</option>
+              <option value="fee-low">Consultation Fee: Low to High</option>
+            </select>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="doctorCountLabel">Showing 32 specialists</span>
+          <span id="activeFilterBadge" class="active-filter-badge hidden"></span>
+        </div>
+
+        <!-- Doctors Grid -->
+        <div class="doctors-grid" id="doctorsGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="doctorsEmptyState">
+          <h3>No matching specialists found</h3>
+          <p>Try adjusting your search keywords, location, or availability filters.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Clear All Filters</button>
+        </div>
+
+        <!-- Pagination / Load More -->
+        <div class="directory-footer">
+          <button type="button" class="btn btn-outline" id="toggleShowAllBtn">Show All 32 Doctors</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinic Locations Section -->
+    <section class="section" id="locations">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Regional Network</span>
+            <h2>MEDICARE Clinic Locations</h2>
+          </div>
+          <p>State-of-the-art outpatient facilities equipped with on-site imaging, pharmacy, and lab services.</p>
+        </div>
+
+        <div class="locations-grid" id="locationsGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Patient Dashboard Demo Section -->
+    <section class="section section-alt" id="dashboard">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-tag">Interactive Portal Preview</span>
+            <h2>Patient Dashboard <span class="demo-tag-inline">DEMO ACCOUNT</span></h2>
+          </div>
+          <p>Logged in as fictional patient <strong>Alex Morgan (ID: #MC-884920)</strong>. Newly booked appointments appear here live.</p>
+        </div>
+
+        <div class="dashboard-shell reveal">
+          <!-- Dashboard Sidebar -->
+          <aside class="dash-sidebar">
+            <div class="patient-card">
+              <div class="patient-avatar">AM</div>
+              <div class="patient-info">
+                <strong>Alex Morgan</strong>
+                <span>DOB: 14 May 1989 (37y)</span>
+                <span class="patient-plan">MEDICARE Platinum PPO</span>
+              </div>
+            </div>
+
+            <nav class="dash-nav" aria-label="Patient Dashboard Tabs">
+              <button type="button" class="dash-tab active" data-tab="appointments">
+                <span>📅</span> Appointments <strong class="tab-count" id="dashApptCount">2</strong>
+              </button>
+              <button type="button" class="dash-tab" data-tab="vitals">
+                <span>💓</span> Vitals & Labs
+              </button>
+              <button type="button" class="dash-tab" data-tab="prescriptions">
+                <span>💊</span> Prescriptions
+              </button>
+            </nav>
+
+            <div class="dash-demo-note">
+              <strong>Demo Sandbox</strong>
+              <p>All clinical records, lab metrics, and prescriptions shown belong to a fictional demo profile.</p>
+            </div>
+          </aside>
+
+          <!-- Dashboard Main View -->
+          <div class="dash-main">
+            <!-- Tab 1: Appointments -->
+            <div class="dash-panel active" id="panel-appointments">
+              <div class="dash-panel-header">
+                <div>
+                  <h3>Upcoming & Recent Visits</h3>
+                  <p>Manage scheduled consultations or book a new specialist visit.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="dashNewApptBtn">+ Book New Visit</button>
+              </div>
+
+              <div class="appt-list" id="dashboardAppointmentsList">
+                <!-- Populated dynamically via script.js -->
+              </div>
+            </div>
+
+            <!-- Tab 2: Vitals & Labs -->
+            <div class="dash-panel" id="panel-vitals">
+              <div class="dash-panel-header">
+                <div>
+                  <h3>Biometric Vitals & Recent Lab Panels</h3>
+                  <p>Last recorded at Downtown Medical Tower • Nov 28, 2026 (Fictional Demo Data)</p>
+                </div>
+              </div>
+
+              <div class="vitals-grid">
+                <div class="vital-card">
+                  <span class="vital-label">Blood Pressure</span>
+                  <strong class="vital-value">118 / 76 <small>mmHg</small></strong>
+                  <span class="vital-status optimal">Optimal Range</span>
+                </div>
+                <div class="vital-card">
+                  <span class="vital-label">Resting Heart Rate</span>
+                  <strong class="vital-value">64 <small>bpm</small></strong>
+                  <span class="vital-status optimal">Normal Sinus</span>
+                </div>
+                <div class="vital-card">
+                  <span class="vital-label">HbA1c (Glucose)</span>
+                  <strong class="vital-value">5.2 <small>%</small></strong>
+                  <span class="vital-status optimal">Healthy</span>
+                </div>
+                <div class="vital-card">
+                  <span class="vital-label">LDL Cholesterol</span>
+                  <strong class="vital-value">92 <small>mg/dL</small></strong>
+                  <span class="vital-status optimal">Target Met</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Prescriptions -->
+            <div class="dash-panel" id="panel-prescriptions">
+              <div class="dash-panel-header">
+                <div>
+                  <h3>Active Medications</h3>
+                  <p>Fictional demo medication list with one-click simulated refill requests.</p>
+                </div>
+              </div>
+
+              <div class="rx-list" id="rxList">
+                <div class="rx-item">
+                  <div>
+                    <strong>Atorvastatin 10mg Tablet</strong>
+                    <span>1 tablet daily in the evening • Prescribed by Dr. Elena Vance</span>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm rx-refill-btn" data-rx="Atorvastatin 10mg">Request Refill (Demo)</button>
+                </div>
+                <div class="rx-item">
+                  <div>
+                    <strong>Vitamin D3 2000 IU Softgel</strong>
+                    <span>1 capsule daily with food • Prescribed by Dr. Marcus Chen</span>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm rx-refill-btn" data-rx="Vitamin D3 2000 IU">Request Refill (Demo)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header centered reveal">
+          <span class="section-tag">Patient Support</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Everything you need to know about appointments, insurance coverage, and telehealth care.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faqList">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </span>
+          <span class="brand-text">MEDI<span>CARE</span></span>
+        </a>
+        <p>Delivering coordinated, patient-first healthcare across four specialized medical campuses and 24/7 digital care.</p>
+        <p class="footer-disclaimer">Demo Platform Notice: All doctor profiles, schedules, and patient records on this site are fictional demonstrations.</p>
+      </div>
+
+      <div>
+        <h4>Departments</h4>
+        <ul class="footer-links">
+          <li><a href="#doctors" data-dept-jump="Cardiology">Cardiology</a></li>
+          <li><a href="#doctors" data-dept-jump="Neurology">Neurology</a></li>
+          <li><a href="#doctors" data-dept-jump="Orthopedics">Orthopedics</a></li>
+          <li><a href="#doctors" data-dept-jump="Pediatrics">Pediatrics</a></li>
+          <li><a href="#doctors" data-dept-jump="Dermatology">Dermatology</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Patient Services</h4>
+        <ul class="footer-links">
+          <li><a href="#doctors">Find a Doctor</a></li>
+          <li><a href="#dashboard">Patient Dashboard Demo</a></li>
+          <li><a href="#locations">Clinic Locations</a></li>
+          <li><a href="#faq">Insurance & Billing FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>24/7 Care Desk</h4>
+        <ul class="footer-links">
+          <li>Emergency Triage: <strong>(800) 555-0199</strong></li>
+          <li>Appointments: <strong>(800) 555-0142</strong></li>
+          <li>care@medicare-demo.health</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 MEDICARE Health Network (Interactive Portfolio Demo). All rights reserved.</span>
+      <span>HIPAA-Inspired UI Architecture</span>
+    </div>
+  </footer>
+
+  <!-- Doctor Profile Modal -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" data-close-modal="profileModal" aria-label="Close profile modal">✕</button>
+      <div id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Appointment Booking & Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close booking modal">✕</button>
+
+      <!-- Step 1: Booking Form -->
+      <div id="bookingFormView">
+        <div class="modal-header">
+          <span class="demo-badge">DEMO BOOKING</span>
+          <h3 id="bookingModalTitle">Schedule Consultation</h3>
+          <p id="bookingSubtitle">Select your preferred visit type, date, and time slot.</p>
+        </div>
+
+        <form id="appointmentForm" class="booking-form">
+          <div class="form-group">
+            <label for="bookingDoctorSelect">Specialist</label>
+            <select id="bookingDoctorSelect" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="visitTypeSelect">Consultation Type</label>
+              <select id="visitTypeSelect" required>
+                <option value="In-Clinic Visit">In-Clinic Visit</option>
+                <option value="Telehealth Video">Telehealth Video Call</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="bookingDateInput">Preferred Date</label>
+              <input type="date" id="bookingDateInput" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Available Time Slots</label>
+            <div class="time-slots-grid" id="timeSlotsGrid">
+              <button type="button" class="slot-btn active" data-time="09:30 AM">09:30 AM</button>
+              <button type="button" class="slot-btn" data-time="11:00 AM">11:00 AM</button>
+              <button type="button" class="slot-btn" data-time="02:15 PM">02:15 PM</button>
+              <button type="button" class="slot-btn" data-time="04:30 PM">04:30 PM</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientNameInput">Patient Full Name (Demo Prefilled)</label>
+              <input type="text" id="patientNameInput" value="Alex Morgan" required />
+            </div>
+            <div class="form-group">
+              <label for="patientPhoneInput">Phone Number</label>
+              <input type="tel" id="patientPhoneInput" value="(555) 234-8910" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="visitReasonInput">Reason for Visit / Symptoms (Optional)</label>
+            <textarea id="visitReasonInput" rows="2" placeholder="e.g., Annual checkup, follow-up consultation..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm Demo Appointment</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Confirmation Screen -->
+      <div id="bookingConfirmationView" class="hidden">
+        <div class="confirmation-box">
+          <div class="confirm-check" aria-hidden="true">✓</div>
+          <span class="demo-badge">SIMULATED CONFIRMATION</span>
+          <h3>Appointment Confirmed!</h3>
+          <p>Your demo booking has been synced to the <strong>Alex Morgan Patient Dashboard</strong>.</p>
+
+          <div class="confirm-receipt" id="confirmReceipt">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="confirm-actions">
+            <button type="button" class="btn btn-primary" id="viewInDashboardBtn">View in Patient Dashboard</button>
+            <button type="button" class="btn btn-outline" data-close-modal="bookingModal">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastNotification" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
